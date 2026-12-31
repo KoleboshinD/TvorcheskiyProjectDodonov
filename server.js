@@ -1,4 +1,5 @@
 const express = require('express');
+const { rateLimit } = require('express-rate-limit');
 const helmet = require('helmet');
 const path = require('node:path');
 const site = require('./controllers/site');
@@ -14,6 +15,11 @@ app.use(express.urlencoded({ extended: false, limit: '80kb' }));
 // Общедоступные страницы и данные.
 app.get('/', site.home);
 app.get('/api/weather/:id', site.weather);
+const feedbackLimit = rateLimit({
+  windowMs: 60_000, limit: 5,
+  message: { error: 'Слишком много сообщений. Подождите минуту.' }
+});
+app.post('/api/feedback', feedbackLimit, site.feedback);
 
 app.use((err, req, res, next) => {
   if (err.status === 413 || err.status === 400) return res.status(err.status).send('Проверьте данные формы.');

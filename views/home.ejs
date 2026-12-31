@@ -15,7 +15,11 @@
       <%- include('logo') %>
       <nav id="menu" aria-label="Основное меню">
         <%- include('nav') %>
+        <a href="#contact" class="mobile-link">Связаться</a>
       </nav>
+      <a class="button contact-link" href="#contact">Связаться
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
       <button id="burger" aria-controls="menu" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -23,7 +27,7 @@
   <main>
     <!-- EJS экранирует JSON для HTML-атрибута. React прочитает его через dataset. -->
     <div id="showcase" data-photos="<%= JSON.stringify(photos) %>" data-series="<%= JSON.stringify(series) %>">
-      <noscript>Включите JavaScript, чтобы открыть фотографии.</noscript>
+      <noscript>Включите JavaScript, чтобы открыть фотографии и форму связи.</noscript>
     </div>
 
     <section class="section wrap" id="news">
@@ -51,12 +55,22 @@
       </div>
     </section>
 
+    <section id="contact">
+      <div class="wrap split">
+        <div>
+          <h2>Связаться со мной</h2>
+          <p>Хотите обсудить съёмку, заказать отпечаток или узнать больше о маршруте? Напишите мне здесь.</p>
+        </div>
+        <div id="feedback"></div>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="wrap footer-inner">
       <%- include('logo') %>
       <nav aria-label="Меню в подвале">
         <%- include('nav') %>
+        <a href="#contact">Связаться</a>
       </nav>
     </div>
     <div class="wrap credits">

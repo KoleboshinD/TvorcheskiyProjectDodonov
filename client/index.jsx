@@ -1,11 +1,13 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import Gallery from './Gallery';
+import Feedback from './Feedback';
 
 const root = document.getElementById('showcase');
 const photos = JSON.parse(root.dataset.photos);
 const series = JSON.parse(root.dataset.series);
 createRoot(root).render(<Gallery photos={photos} series={series} />);
+createRoot(document.getElementById('feedback')).render(<Feedback />);
 
 // Меню на небольших экранах.
 const burger = document.getElementById('burger');
