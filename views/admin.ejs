@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Управление сайтом — Севернее</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script defer src="/admin.js"></script>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="wrap">
+      <%- include('logo') %>
+      <a href="/" class="text-link">На сайт</a>
+      <form method="post" action="/admin/logout">
+        <input type="hidden" name="token" value="<%= token %>">
+        <button class="text-link">Выйти</button>
+      </form>
+    </div>
+  </header>
+  <main class="wrap panel">
+    <h1>Управление сайтом</h1>
+    <nav class="tabs" aria-label="Разделы управления">
+      <a href="/admin?tab=news" class="<%= tab === 'news' ? 'active' : '' %>">Новости</a>
+      <a href="/admin?tab=photos" class="<%= tab === 'photos' ? 'active' : '' %>">Галерея</a>
+      <a href="/admin?tab=messages" class="<%= tab === 'messages' ? 'active' : '' %>">Сообщения</a>
+    </nav>
+
+    <% if (notice) { %><p class="notice" role="status"><%= notice %></p><% } %>
+    <div class="workspace">
+      <% if (tab !== 'messages') { %>
+        <form class="editor" method="post" action="/admin/<%= tab %>"
+          enctype="<%= tab === 'photos' ? 'multipart/form-data' : 'application/x-www-form-urlencoded' %>">
+          <h2><%= edit ? 'Редактирование' : (tab === 'news' ? 'Новая запись' : 'Новый снимок') %></h2>
+          <input type="hidden" name="token" value="<%= token %>">
+          <input type="hidden" name="id" value="<%= edit?.id || '' %>">
+          <% if (tab === 'news') { %>
+            <label>Заголовок<input name="title" value="<%= edit?.title || '' %>" required maxlength="120"></label>
+            <label>Дата<input type="date" name="date" value="<%= edit?.date || new Date().toISOString().slice(0, 10) %>" required></label>
+            <label>Текст<textarea name="text" rows="7" required maxlength="5000"><%= edit?.text || '' %></textarea></label>
+          <% } else { %>
+            <label>Подпись<input name="title" value="<%= edit?.title || '' %>" required maxlength="90"></label>
+            <label>Серия
+              <select name="series">
+                <% for (const place of series) { %>
+                  <option value="<%= place.id %>" <%= edit?.series === place.id ? 'selected' : '' %>><%= place.name %></option>
+                <% } %>
+              </select>
+            </label>
+            <label>Автор снимка<input name="author" value="<%= edit?.author || '' %>" maxlength="80"></label>
+            <label>Фотография
+              <input name="image" type="file" accept="image/jpeg,image/png,image/webp" <%= edit ? '' : 'required' %>>
+            </label>
+            <small>JPEG, PNG или WebP до 5 МБ. <%= edit ? 'Оставьте поле пустым, чтобы сохранить текущее фото.' : '' %></small>
+          <% } %>
+          <button class="button dark"><%= edit ? 'Сохранить' : 'Опубликовать' %></button>
+          <% if (edit) { %><a class="text-link" href="/admin?tab=<%= tab %>">Отмена</a><% } %>
+        </form>
+      <% } %>
+      <section class="records">
+        <h2><%= tab === 'messages' ? 'Входящие' : 'На сайте' %> · <%= items.length %></h2>
+        <% if (!items.length) { %><p>Здесь пока пусто.</p><% } %>
+        <% for (const item of items) { %>
+          <article>
+            <% if (tab === 'photos') { %><img src="<%= item.thumb %>" loading="lazy" alt=""><% } %>
+            <div class="record-body">
+              <% if (tab === 'messages') { %>
+                <small><%= new Date(item.date).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' }) %> МСК</small>
+                <h3><%= item.name %></h3>
+                <a class="text-link" href="mailto:<%= encodeURIComponent(item.email) %>"><%= item.email %></a>
+                <p><%= item.message %></p>
+              <% } else { %>
+                <small><%= tab === 'news' ? item.date.split('-').reverse().join('.') : series.find(p => p.id === item.series).name %></small>
+                <h3><%= item.title %></h3>
+              <% } %>
+              <form class="actions" method="post" action="/admin/<%= tab %>/<%= item.id %>/delete">
+                <input type="hidden" name="token" value="<%= token %>">
+                <% if (tab !== 'messages') { %>
+                  <a class="text-link" href="/admin?tab=<%= tab %>&amp;edit=<%= item.id %>">Изменить</a>
+                <% } %>
+                <button class="text-link delete">Удалить</button>
+              </form>
+            </div>
+          </article>
+        <% } %>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
