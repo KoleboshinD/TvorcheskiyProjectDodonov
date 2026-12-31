@@ -66,6 +66,15 @@ test('Пароль, сессия и токен формы', async () => {
   assert.match(await inbox.text(), /test@example.com/);
 });
 
+test('Админка отклоняет несуществующую дату публикации', async () => {
+  const before = store.read('news');
+  const response = await admin('/news', { title: 'Весна', date: '2026-02-30', text: 'Тест даты' });
+  assert.equal(response.status, 303);
+  assert.equal(response.headers.get('location'), '/admin?tab=news');
+  assert.deepEqual(store.read('news'), before);
+  assert.match(await (await admin('?tab=news')).text(), /Проверьте заголовок, текст и дату/);
+});
+
 test('Создание, вывод, правка и удаление новости', async () => {
   const fields = { title: 'Весна', date: '2026-03-01', text: 'Рассвет <на озере>' };
   await admin('/news', fields);
