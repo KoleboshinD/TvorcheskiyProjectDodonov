@@ -1,0 +1,34 @@
+[
+  {
+    "id": "kamchatka",
+    "name": "Камчатка",
+    "description": "Земля вулканов, чёрных пляжей и туманов на краю Тихого океана.",
+    "cover": "/images/volcano.jpg",
+    "latitude": 56.06,
+    "longitude": 160.64
+  },
+  {
+    "id": "altai",
+    "name": "Алтай",
+    "description": "От золотых степей до бирюзовых рек вдоль извилистого Чуйского тракта.",
+    "cover": "/images/river.jpg",
+    "latitude": 50.36,
+    "longitude": 87.62
+  },
+  {
+    "id": "karelia",
+    "name": "Карелия",
+    "description": "Сосны на гранитных берегах и узкие проливы между островами Ладоги.",
+    "cover": "/images/islands.jpg",
+    "latitude": 61.53,
+    "longitude": 30.68
+  },
+  {
+    "id": "baikal",
+    "name": "Байкал",
+    "description": "Глубокая синева льда, трещины под ногами и первый свет у скал Ольхона.",
+    "cover": "/images/ice.jpg",
+    "latitude": 53.2,
+    "longitude": 107.34
+  }
+]

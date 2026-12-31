@@ -1,0 +1,98 @@
+[
+  {
+    "id": "steppe",
+    "title": "Свет над степью",
+    "series": "altai",
+    "src": "/images/steppe.jpg",
+    "thumb": "/images/steppe-sm.jpg",
+    "author": "Aleksandra Sapozhnikova"
+  },
+  {
+    "id": "islands",
+    "title": "Острова Ладоги",
+    "series": "karelia",
+    "src": "/images/islands.jpg",
+    "thumb": "/images/islands-sm.jpg",
+    "author": "Michail Dementiev"
+  },
+  {
+    "id": "bear",
+    "title": "Семейная рыбалка",
+    "series": "kamchatka",
+    "src": "/images/bear.jpg",
+    "thumb": "/images/bear-sm.jpg",
+    "author": "Wietse Jongsma"
+  },
+  {
+    "id": "ice",
+    "title": "Ледяной грот",
+    "series": "baikal",
+    "src": "/images/ice.jpg",
+    "thumb": "/images/ice-sm.jpg",
+    "author": "Sergey Pesterev"
+  },
+  {
+    "id": "river",
+    "title": "Изгиб реки",
+    "series": "altai",
+    "src": "/images/river.jpg",
+    "thumb": "/images/river-sm.jpg",
+    "author": "Nick Night"
+  },
+  {
+    "id": "volcano",
+    "title": "Вулкан в облаках",
+    "series": "kamchatka",
+    "src": "/images/volcano.jpg",
+    "thumb": "/images/volcano-sm.jpg",
+    "author": "Sergey Nikolaev"
+  },
+  {
+    "id": "chapel",
+    "title": "На краю острова",
+    "series": "karelia",
+    "src": "/images/chapel.jpg",
+    "thumb": "/images/chapel-sm.jpg",
+    "author": "Sergei Gussev"
+  },
+  {
+    "id": "cracks",
+    "title": "Линии льда",
+    "series": "baikal",
+    "src": "/images/cracks.jpg",
+    "thumb": "/images/cracks-sm.jpg",
+    "author": "Sergey Pesterev"
+  },
+  {
+    "id": "crater",
+    "title": "Внутри кратера",
+    "series": "kamchatka",
+    "src": "/images/crater.jpg",
+    "thumb": "/images/crater-sm.jpg",
+    "author": "Daniil Silantev"
+  },
+  {
+    "id": "lake",
+    "title": "Гейзерное озеро",
+    "series": "altai",
+    "src": "/images/lake.jpg",
+    "thumb": "/images/lake-sm.jpg",
+    "author": "Nick Night"
+  },
+  {
+    "id": "marble",
+    "title": "Мраморный каньон",
+    "series": "karelia",
+    "src": "/images/marble.jpg",
+    "thumb": "/images/marble-sm.jpg",
+    "author": "Mary Ray"
+  },
+  {
+    "id": "rock",
+    "title": "У зимнего берега",
+    "series": "baikal",
+    "src": "/images/rock.jpg",
+    "thumb": "/images/rock-sm.jpg",
+    "author": "Daria Gordova"
+  }
+]
