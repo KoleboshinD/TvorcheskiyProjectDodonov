@@ -21,7 +21,10 @@
   </header>
 
   <main>
-    <section id="home" class="hero empty"><h1>Севернее</h1></section>
+    <!-- EJS экранирует JSON для HTML-атрибута. React прочитает его через dataset. -->
+    <div id="showcase" data-photos="<%= JSON.stringify(photos) %>" data-series="<%= JSON.stringify(series) %>">
+      <noscript>Включите JavaScript, чтобы открыть фотографии.</noscript>
+    </div>
 
     <section class="section wrap" id="news">
       <h2>Новости</h2>
