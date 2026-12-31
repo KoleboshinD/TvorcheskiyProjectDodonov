@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Севернее — фотографии природы России</title>
+  <meta name="description" content="Фотографии и заметки из поездок на Камчатку, Алтай, в Карелию и на Байкал.">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header id="header">
+    <div class="wrap header-inner">
+      <%- include('logo') %>
+      <nav id="menu" aria-label="Основное меню">
+        <%- include('nav') %>
+      </nav>
+      <button id="burger" aria-controls="menu" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero empty"><h1>Севернее</h1></section>
+
+    <section class="section wrap" id="news">
+      <h2>Новости</h2>
+      <% if (!news.length) { %><p>Здесь появятся заметки из новых поездок.</p><% } %>
+      <% for (const article of news) { %>
+        <details>
+          <summary>
+            <time datetime="<%= article.date %>"><%= new Date(article.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(' г.', '') %></time>
+            <span><%= article.title %></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <p><%= article.text %></p>
+        </details>
+      <% } %>
+    </section>
+
+    <section class="section wrap split" id="about">
+      <img src="/images/photographer.jpg" loading="lazy" alt="Фотограф со штативом на склоне горы на закате">
+      <div>
+        <h2>Обо мне</h2>
+        <p>Меня зовут Илья Ветров. Я пейзажный фотограф из Петербурга и автор проекта «Севернее».</p>
+        <p>В поездках я люблю возвращаться на одно место несколько раз. Утром из воды торчит только верхушка скалы, а вечером за ней открывается целая гряда островов. Из таких наблюдений и складываются мои серии.</p>
+        <p>Здесь я собираю любимые кадры и записываю истории, которые остались за рамкой снимка.</p>
+      </div>
+    </section>
+
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <%- include('logo') %>
+      <nav aria-label="Меню в подвале">
+        <%- include('nav') %>
+      </nav>
+    </div>
+    <div class="wrap credits">
+      <small>«Севернее» · Учебный фотопроект. Снимки — <a href="https://unsplash.com/" rel="noreferrer">Unsplash</a>.</small>
+    </div>
+  </footer>
+</body>
+</html>
