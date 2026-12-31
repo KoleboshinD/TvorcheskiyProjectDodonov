@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import Weather from './Weather';
 
 export function Arrow({ left = false }) {
   return (
@@ -76,6 +77,7 @@ export default function Slider({ places, openSeries }) {
               <span>{number(places.length)}</span>
             </span>
           </div>}
+          <Weather key={place.id} place={place} />
         </div>
       </div>
     </section>

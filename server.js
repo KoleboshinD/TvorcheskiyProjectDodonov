@@ -13,6 +13,7 @@ app.use(express.urlencoded({ extended: false, limit: '80kb' }));
 
 // Общедоступные страницы и данные.
 app.get('/', site.home);
+app.get('/api/weather/:id', site.weather);
 
 app.use((err, req, res, next) => {
   if (err.status === 413 || err.status === 400) return res.status(err.status).send('Проверьте данные формы.');
