@@ -1,0 +1,11 @@
+node_modules/
+.env
+public/app.js
+public/app.js.LEGAL.txt
+data/messages.json
+data/uploads/
+*.tmp
+.env.*
+!.env.example
+tests/temp-*/
+.DS_Store
